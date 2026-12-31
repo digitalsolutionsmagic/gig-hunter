@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Send a test notification"
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: write
@@ -19,6 +24,8 @@ jobs:
       - run: python monitor.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUPERTEAM_API_KEY: ${{ secrets.SUPERTEAM_API_KEY }}
+          TEST_ALERT: ${{ inputs.test_alert }}
       - name: Save leads
         run: |
           git config user.name "github-actions[bot]"
