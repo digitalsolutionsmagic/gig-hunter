@@ -15,15 +15,15 @@ LEADS = "leads.md"
 
 def fetch(sub):
     url = f"https://www.reddit.com/r/{sub}/new/.rss?limit=100"
-    for attempt in range(3):
+    for attempt in range(2):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return ET.fromstring(r.read())
         except Exception as e:
             print(f"r/{sub} attempt {attempt + 1}: {e}")
-            if attempt < 2:
-                time.sleep(60 * (attempt + 1))
+            if attempt < 1:
+                time.sleep(15)
     return None
 
 
